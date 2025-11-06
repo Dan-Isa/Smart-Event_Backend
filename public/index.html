@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Events API</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+        line-height: 1.6;
+        color: #333;
+      }
+      h1 {
+        color: #4f46e5;
+      }
+      .endpoint {
+        background: #f5f5f5;
+        padding: 10px;
+        margin: 10px 0;
+        border-left: 3px solid #4f46e5;
+        font-family: monospace;
+      }
+      .method {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 3px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-right: 10px;
+      }
+      .get {
+        background: #10b981;
+        color: white;
+      }
+      .post {
+        background: #3b82f6;
+        color: white;
+      }
+      .put {
+        background: #f59e0b;
+        color: white;
+      }
+      .delete {
+        background: #ef4444;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎉 Smart Events API</h1>
+    <p>
+      Welcome to the Smart Event Management System API. This is a RESTful API
+      for managing events, users, and registrations.
+    </p>
+
+    <h2>📍 API Base URL</h2>
+    <div class="endpoint">
+      <code id="api-url"></code>
+    </div>
+
+    <h2>🔌 Available Endpoints</h2>
+
+    <h3>Authentication</h3>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <code>/api/auth/signup</code> - Admin signup
+    </div>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <code>/api/auth/login</code> - User login
+    </div>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/api/auth/profile</code> - Get user profile
+    </div>
+    <div class="endpoint">
+      <span class="method put">PUT</span>
+      <code>/api/auth/profile</code> - Update profile
+    </div>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/api/institutions</code> - Get all institutions
+    </div>
+
+    <h3>Users (Admin Only)</h3>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <code>/api/users</code> - Create user
+    </div>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/api/users</code> - Get all users
+    </div>
+    <div class="endpoint">
+      <span class="method delete">DELETE</span>
+      <code>/api/users/:userId</code> - Delete user
+    </div>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/api/analytics</code> - Get analytics
+    </div>
+
+    <h3>Events</h3>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <code>/api/events</code> - Create event
+    </div>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/api/events</code> - Get all events
+    </div>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code>/api/events/:eventId</code> - Get event by ID
+    </div>
+    <div class="endpoint">
+      <span class="method put">PUT</span>
+      <code>/api/events/:eventId</code> - Update event
+    </div>
+    <div class="endpoint">
+      <span class="method delete">DELETE</span>
+      <code>/api/events/:eventId</code> - Delete event
+    </div>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <code>/api/events/:eventId/register</code> - Register for event
+    </div>
+    <div class="endpoint">
+      <span class="method post">POST</span>
+      <code>/api/events/:eventId/feedback</code> - Submit feedback
+    </div>
+
+    <h2>🔒 Authentication</h2>
+    <p>
+      Most endpoints require authentication. Include the JWT token in the
+      Authorization header:
+    </p>
+    <div class="endpoint">
+      <code>Authorization: Bearer YOUR_TOKEN_HERE</code>
+    </div>
+
+    <h2>📚 Documentation</h2>
+    <p>
+      For detailed API documentation, refer to the project README or contact the
+      development team.
+    </p>
+
+    <h2>✅ Health Check</h2>
+    <div class="endpoint">
+      <span class="method get">GET</span>
+      <code><a href="/api/health" id="health-link">/api/health</a></code>
+    </div>
+
+    <script>
+      // Set the API URL dynamically
+      const apiUrl = window.location.origin + "/api";
+      document.getElementById("api-url").textContent = apiUrl;
+      document.getElementById("health-link").href = apiUrl + "/health";
+    </script>
+  </body>
+</html>

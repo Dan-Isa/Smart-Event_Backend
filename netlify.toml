@@ -1,0 +1,44 @@
+# Netlify configuration for Backend API
+
+[build]
+  # Backend doesn't need a build command
+  command = "echo 'No build step required'"
+  # Functions directory where serverless functions are located
+  functions = "netlify/functions"
+  # Publish directory (can be empty or minimal for API-only backend)
+  publish = "public"
+
+# Redirect all API requests to the serverless function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Catch-all redirect for root and other paths
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# Function configuration
+[functions]
+  # Use esbuild for faster builds
+  node_bundler = "esbuild"
+  # Directory where functions are located
+  directory = "netlify/functions"
+
+# Environment-specific settings
+[context.production.environment]
+  NODE_ENV = "production"
+
+[context.deploy-preview.environment]
+  NODE_ENV = "development"
+
+# Headers for CORS (optional, but recommended)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, PUT, DELETE, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, Authorization"
